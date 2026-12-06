@@ -59,12 +59,14 @@ process.stdin.on("data", (chunk: Buffer) => {
         if (fall >= BigInt(STOP_PM)) {
           decision = '{"action":"sell","pct":100}';
           held = null; peak = 0n; lastSoldStep = step;
+          process.stderr.write(`exit ${a} at step ${step}: ${fall} per-mille off the peak\n`);
         }
       } else if (held === null) {
         const want = strongest();
         if (want === a && lastSoldStep !== step) {
           decision = `{"action":"buy","pct":${PCT}}`;
           held = a; peak = close;
+          process.stderr.write(`enter ${a} at step ${step} with ${PCT}% of holdings\n`);
         }
       }
     } catch {
